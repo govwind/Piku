@@ -1,0 +1,82 @@
+services:
+  vllm:
+    image: vllm/vllm-openai:gemma4-0505-cu129
+    container_name: vllm-gemma4
+    ipc: host
+    ports:
+      - "8000:8000"
+    volumes:
+      - ~/.cache/huggingface:/root/.cache/huggingface
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              device_ids: ["1", "2"]
+              capabilities: [gpu]
+    command:
+      - --model
+      - google/gemma-4-26B-A4B-it
+      - --tensor-parallel-size
+      - "2"
+      - --max-model-len
+      - "8192"
+      - --max-num-batched-tokens
+      - "4096"
+
+  asr:
+    image: ${ASR_IMAGE:-registry.hf.space/your-user-your-asr-space:latest}
+    container_name: asr
+    runtime: nvidia
+    security_opt:
+      - seccomp=unconfined
+    shm_size: 8gb
+    environment:
+      - HF_TOKEN
+      - HF_HOME=/cache
+    volumes:
+      - asr-cache:/cache
+    ports:
+      - "9000:7860"   # right side = port your app listens on
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              device_ids: ["0"]
+              capabilities: [gpu]
+    restart: unless-stopped
+
+  tts:
+    image: ${TTS_IMAGE:-registry.hf.space/your-user-your-tts-space:latest}
+    container_name: tts
+    runtime: nvidia
+    security_opt:
+      - seccomp=unconfined
+    shm_size: 8gb
+    environment:
+      - HF_TOKEN
+      - HF_HOME=/cache
+    volumes:
+      - tts-cache:/cache
+    ports:
+      - "9001:7860"
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              device_ids: ["4"]
+              capabilities: [gpu]
+    restart: unless-stopped
+
+volumes:
+  asr-cache:
+  tts-cache:
+
+# export HF_TOKEN=<your-hf-token>
+# export ASR_IMAGE=registry.hf.space/<user>-<asr-space>:latest
+# export TTS_IMAGE=registry.hf.space/<user>-<tts-space>:latest
+#
+# docker login registry.hf.space -u <user>
+# docker compose up -d
