@@ -17,7 +17,7 @@
     <img width="300" alt="Piku Demo 1" src="https://github.com/user-attachments/assets/ac4ec93b-b380-4819-9a74-e19fbcc52e26" />
   </a>
   &nbsp;&nbsp;&nbsp;&nbsp;
-  <a href="https://youtu.be/1NtJk7uoOV4">
+  <a href="https://youtu.be/2zxZEJcYB1o">
     <img width="300" alt="Piku Demo 2" src="https://github.com/user-attachments/assets/8900fce3-55b1-406c-9e08-8f65b48b97f9" />
   </a>
 </p>
