@@ -132,4 +132,4 @@ By combining custom ASR training, efficient LLM inference, and real-time audio o
 
 ## License
 
-See the repository for licensing information.
+MITNC
