@@ -55,6 +55,8 @@ Piku uses a cascaded architecture where incoming speech is transcribed, processe
 | Training Infrastructure | 4 × 40 GB NVIDIA A100 GPUs (DGX) |
 
 ## Model Training and Performance
+<img width="700"  src="https://github.com/user-attachments/assets/569877e9-7c5f-4243-b206-0bb8691e8710" />
+
 
 ### Automatic Speech Recognition
 
