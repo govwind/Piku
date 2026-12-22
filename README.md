@@ -95,9 +95,9 @@ Piku uses a cascaded architecture where incoming speech is transcribed, processe
    docker compose up --build
    ```
 
-5. Access the real-time voice API exposed through the Pipecat pipeline.
+5. Access the real-time voice API exposed through the Pipecat pipeline (default port 7860).
 
-6. Connect a compatible client to start interacting with Piku.
+6. Connect a Webrtc compatible browser/client to start interacting with Piku.
 
 
 
